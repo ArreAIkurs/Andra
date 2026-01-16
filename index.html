@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ranka benövningar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+      margin: 2rem auto;
+    }
+    li {
+      background: white;
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .buttons button {
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ranka benövningar 💪</h1>
+
+  <ul id="exerciseList">
+    <li>Knäböj<div class="buttons"><button onclick="moveUp(this)">⬆</button><button onclick="moveDown(this)">⬇</button></div></li>
+    <li>Marklyft<div class="buttons"><button onclick="moveUp(this)">⬆</button><button onclick="moveDown(this)">⬇</button></div></li>
+    <li>Benpress<div class="buttons"><button onclick="moveUp(this)">⬆</button><button onclick="moveDown(this)">⬇</button></div></li>
+    <li>Utfall<div class="buttons"><button onclick="moveUp(this)">⬆</button><button onclick="moveDown(this)">⬇</button></div></li>
+    <li>Benspark<div class="buttons"><button onclick="moveUp(this)">⬆</button><button onclick="moveDown(this)">⬇</button></div></li>
+  </ul>
+
+  <script>
+    function moveUp(button) {
+      const li = button.closest('li');
+      const prev = li.previousElementSibling;
+      if (prev) {
+        li.parentNode.insertBefore(li, prev);
+      }
+    }
+
+    function moveDown(button) {
+      const li = button.closest('li');
+      const next = li.nextElementSibling;
+      if (next) {
+        li.parentNode.insertBefore(next, li);
+      }
+    }
+  </script>
+</body>
+</html>
